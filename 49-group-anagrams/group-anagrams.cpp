@@ -1,39 +1,30 @@
 class Solution {
 public:
     vector<vector<string>> groupAnagrams(vector<string>& strs) {
-        if (strs.size() == 0){
-            return {};
-        }
-        vector<vector<string>> res;
-       vector<pair<string, int>> st(strs.size());// sstr /idx
+        unordered_map<string, vector<string>> mp;
 
-            for (int i = 0; i < strs.size(); i++) {
-            st[i].first = strs[i];
-            st[i].second = i;
-        }
-
-        for (int i = 0; i < st.size(); i++) {
-            sort(st[i].first.begin(), st[i].first.end());
-        }
-
-        sort(st.begin(), st.end(),[](auto a , auto b){
-            return a.first<b.first;
-
-        });
-
-        vector<string> ans;
-
-        for (int i = 0; i < st.size() - 1; i++) {
-            ans.push_back(strs[st[i].second]);
-            if (st[i].first != st[i + 1].first) {
-                res.push_back(ans);
-
-                ans.clear();
+        for (string& s : strs) {
+            int freq[26] = {0};
+            for (char& ch : s) {
+                freq[ch - 'a']++;
             }
-        }
-        ans.push_back(strs[st.back().second]);
-res.push_back(ans);
 
+            string key = "";
+
+            // genr key
+
+            for (int i = 0; i < 26; i++) {
+                key += '#'; // this is too much important as there can be single digit or double digit freq value
+                key += to_string(freq[i]);
+            }
+            mp[key].push_back(s);
+        }
+
+        vector<vector<string>> res;
+        for (auto& [key, group] : mp) {
+            res.push_back(move(group)); // we can also write only (group) , it
+                                        // takes O(N.K)complexity
+        }
         return res;
     }
 };
