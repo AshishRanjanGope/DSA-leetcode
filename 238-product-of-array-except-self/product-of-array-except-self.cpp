@@ -1,24 +1,24 @@
 class Solution {
 public:
     vector<int> productExceptSelf(vector<int>& nums) {
-        int n= nums.size();
-        vector<int> leftpass(n,1);
-        vector<int> rightpass(n,1);
+        int n = nums.size();
+        int leftprev=1;
+        int rightprev=1;
+        vector<int> res(n,1);
+      
 
-        for(int i=1;i<n;i++){//left pass
-            leftpass[i]=nums[i-1]* leftpass[i-1];
-            rightpass[n-i-1]=nums[n-i]*rightpass[n-i];
+      for(int i=1;i<n;i++){
+         leftprev*=nums[i-1];
+        res[i]=res[i]*leftprev;
 
-
-        }
-        vector<int> res;
-
-        for (int i =0;i<n;i++){
-            res.push_back(leftpass[i]*rightpass[i]);
-        }
-        return res;
+      }
+      for(int i=n-2;i>=0;i--){
+        rightprev*=nums[i+1];
 
         
+        res[i]=res[i]*rightprev;
 
+      }
+      return res;
     }
 };
