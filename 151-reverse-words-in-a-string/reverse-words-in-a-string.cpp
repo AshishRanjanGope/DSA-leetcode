@@ -2,32 +2,28 @@ class Solution {
 public:
     string reverseWords(string s) {
         int n = s.size();
-
-        vector<string> words;
-        string ss;
-
-        for (int i = 0; i < n; i++) {
-
-            while (i < n && s[i] == ' ') {
-                i++;
-            }
-            if(i>=n){
-                break;
-            }
-            ss += s[i];
-            if (i + 1 == n || s[i + 1] == ' ') {
-                words.push_back(ss);
-                ss.clear();
-            }
-        }
+        int i = n - 1;
+        int j = n - 1;
         string ans;
 
-        for (int i =words.size()-1;i>=0;i--) {
-            ans += words[i];
-            ans += ' ';
+        while (i >= 0 && j >= 0) {
+            while (i >= 0 && s[i] == ' ') {
+                i--;
+                j--;
+            }
+            if (i<0){
+                break;
+            }
+
+            if (i - 1 == -1 || s[i-1] == ' ') {
+                ans += s.substr(i, j - i + 1);
+                ans += ' ';
+                j = i - 1;
+            }
+
+            i--;
         }
         ans.pop_back();
-
         return ans;
     }
 };
