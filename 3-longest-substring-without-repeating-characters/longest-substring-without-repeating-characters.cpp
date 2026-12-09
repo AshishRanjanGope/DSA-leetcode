@@ -1,24 +1,19 @@
 class Solution {
 public:
     int lengthOfLongestSubstring(string s) {
-        int n= s.size();
-        int l=0;
-        int r=0;
-        unordered_map<char,int>mp;//to store the frequency 
-        int maxLen=0;
+        //This is the most optimal solution. 
+        vector<int> lastIndex(128, -1);
+        int maxLen = 0;
+        int l = 0;
 
-        while (l<n && r<n){
-            mp[s[r]]++;
-            while(mp[s[r]]>1){
-
-                mp[s[l]]--;
-                l++;
-
+        for (int r = 0; r < s.size(); r++) {
+            if (lastIndex[s[r]] >= l) {
+                l = lastIndex[s[r]] + 1;
             }
-            maxLen= max(maxLen, r-l+1);
-            r++;
+            lastIndex[s[r]] = r;
+            maxLen = max(maxLen, r - l + 1);
         }
+
         return maxLen;
-        
     }
 };
