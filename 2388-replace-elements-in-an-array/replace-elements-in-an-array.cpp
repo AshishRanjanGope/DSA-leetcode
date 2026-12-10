@@ -16,16 +16,15 @@ public:
             int old_val = operations[i][0];
             int new_val = operations[i][1];
 
-            int idx= mp.find(old_val)->second;
+            int idx= mp[old_val];
+            nums[idx]=new_val;
             mp.erase(old_val);
             mp.insert({new_val,idx});
 
             
         }
 
-        for (auto& [val, idx] : mp) {
-            nums[idx] = val;
-        }
+       
 
         return nums;
     }
