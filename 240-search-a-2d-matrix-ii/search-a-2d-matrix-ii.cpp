@@ -1,21 +1,20 @@
 class Solution {
 public:
     bool searchMatrix(vector<vector<int>>& matrix, int target) {
-        int n = matrix.size();
-        int m = matrix[0].size();
+        int m = matrix.size();
+        int n = matrix[0].size();
         int i = 0;
-        int j = m - 1;
+        int j = n - 1;
 
-        while (i < n && j>= 0) { 
-            if (matrix[i][j] == target) {
+        while (i < m && j >= 0) {
+            if (target == matrix[i][j]) {
                 return true;
             }
-            else if (target > matrix[i][j]) {
-                i++;
-            } else if (target < matrix[i][j]) {
+            if (matrix[i][j] > target) {
                 j--;
+            } else {
+                i++;
             }
-
         }
         return false;
     }
