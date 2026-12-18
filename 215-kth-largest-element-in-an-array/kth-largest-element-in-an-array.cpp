@@ -1,25 +1,10 @@
 class Solution {
 public:
     int findKthLargest(vector<int>& nums, int k) {
+                //using STL
 
-        priority_queue<int,vector<int>> pq; // store max - >min
+                nth_element(nums.begin(),nums.end()-k, nums.end());
 
-        for( auto & num : nums){
-            pq.push(num);
-        }
-
-        
-        k--;
-
-        while(k--){
-
-            pq.pop();
-
-        }
-
-        return pq.top();
-
-
-        
+                return nums[nums.size()-k];
     }
 };
